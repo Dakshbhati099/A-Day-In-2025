@@ -1,0 +1,398 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Technology 2050</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000428, #004e92);
+      font-family: "Orbitron", sans-serif;
+      color: white;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    section.header {
+      text-align: center;
+      padding: 30px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-bottom: 2px solid cyan;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    section.header h1 {
+      font-size: 3rem;
+      color: cyan;
+      animation: glow 2s infinite alternate;
+    }
+
+    section.header h2 {
+      margin-top: -10px;
+      font-weight: 400;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px cyan;
+      }
+      to {
+        text-shadow: 0 0 30px cyan, 0 0 50px white;
+      }
+    }
+
+    section.tech {
+      position: relative;
+      width: 80%;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid cyan;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+      overflow: hidden; /* prevent image from overflowing the section */
+      transition: 0.3s;
+    }
+
+    section.tech:hover {
+      box-shadow: 0 0 35px cyan;
+      scale: 1.02;
+    }
+
+    section.tech img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* crop/cover without distortion */
+      opacity: 0.5;      /* requested opacity */
+      z-index: 0;
+      
+
+    }
+
+    /* ensure headings and content render above the image */
+    section.tech h2,
+    section.tech h3,
+    section.tech .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    section.tech h2 {
+      text-align: center;
+      border-bottom: 2px solid cyan;
+      padding-bottom: 10px;
+    }
+
+    section.tech h3 {
+      margin-top: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-left: 4px solid cyan;
+      border-radius: 8px;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    section.tech a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .preview-box {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(0,30,60,0.9));
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid cyan;
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 100;
+      width: 200px;
+      text-align: center;
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-width: 180px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 5px;
+      margin: 0 auto 8px auto;
+    }
+
+    .preview-box p {
+      color: cyan;
+      margin: 5px 0;
+      font-size: 0.9em;
+      text-shadow: 0 0 5px rgba(0,255,255,0.5);
+    }
+
+    /* Detail panels */
+    .detail-panel {
+      display: none;
+      position: fixed;
+      right: 20px;
+      top: 100px;
+      width: 360px;
+      max-height: 70vh;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,10,20,0.95));
+      border: 1px solid cyan;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(0,255,255,0.2);
+      z-index: 999;
+    }
+
+    .detail-panel:target {
+      display: block;
+    }
+
+    .detail-panel h3 {
+      margin: 0 0 6px 0;
+      color: cyan;
+    }
+
+    .panel-close {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      color: cyan;
+      text-decoration: none;
+      font-weight: bold;
+      background: transparent;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Responsive adjustments for small screens */
+    @media (max-width: 700px) {
+      .detail-panel {
+        right: 20px;
+        left: 20px;
+        top: auto;
+        bottom: 20px;
+        width: auto;
+        max-height: 50vh;
+      }
+
+      .preview-box {
+        left: 50%;
+        top: -90px;
+        transform: translateX(-50%) translateY(-10px);
+        width: 260px;
+      }
+    }
+
+    section.tech h3:hover {
+      background: rgba(0, 255, 255, 0.1);
+      transform: translateX(5px);
+    }
+
+    section.tech h3:hover .preview-box {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 30px auto;
+      width: 150px;
+      padding: 12px;
+      font-size: 16px;
+      color: black;
+      background-color: cyan;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .back:hover {
+      background: white;
+      color: cyan;
+      box-shadow: 0 0 15px cyan;
+    }
+
+    footer {
+      text-align: center;
+      color: cyan;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="header">
+    <h1>Future Technology 2050</h1>
+    <h2>Exploring Innovations that Shape Our Lives</h2>
+  </section>
+
+    <section class="tech">
+    <h2>Artificial Intelligence</h2>
+    <img src="assets/ai.png" alt="Artificial Intelligence" />
+    <a href="#ai">
+      <h3>AI assistants manage homes, schools, and even cities, ensuring safety and comfort everywhere.
+        <div class="preview-box">
+          <img src="assets/ai.png" alt="AI Technology">
+          <p>Preview: Advanced AI Systems</p>
+        </div>
+      </h3>
+    </a>
+    <a href="#ai">
+      <h3>Robots handle routine tasks like cleaning, teaching, and healthcare with human-like emotions.
+        <div class="preview-box">
+          <img src="assets/robot.png" alt="Robot Assistant">
+          <p>Preview: Robotic Assistance</p>
+        </div>
+      </h3>
+    </a>
+  </section>
+
+  <section class="tech">
+    <h2>Flying Cars & Smart Transport</h2>
+    <img src="assets/flying_cars.png" alt="Flying cars and smart transport" />
+    <a href="#flying">
+      <h3>Electric flying cars move through sky highways, guided by AI air traffic control systems.
+        <div class="preview-box">
+          <img src="assets/carai.png" alt="Flying Cars">
+          <p>Preview: Flying Car Technology</p>
+        </div>
+      </h3>
+    </a>
+    <a href="#flying">
+      <h3>Self-driving vehicles communicate with roads and satellites to avoid accidents.
+        <div class="preview-box">
+          <img src="assets/caarai.png" alt="Smart Transport">
+          <p>Preview: Smart Transport Systems</p>
+        </div>
+      </h3>
+    </a>
+  </section>
+
+  <section class="tech">
+    <h2>Smart Cities</h2>
+    <img src="assets/smart_city.png" alt="Smart City" />
+    <a href="#smart-city">
+      <h3>Buildings use solar glass and collect rainwater while streets glow with renewable lighting.
+        <div class="preview-box">
+          <img src="assets/city.png" alt="Smart Buildings">
+          <p>Preview: Smart City Infrastructure</p>
+        </div>
+      </h3>
+    </a>
+    <a href="#smart-city">
+      <h3>AI monitors pollution and adjusts weather control drones to keep the environment clean.
+        <div class="preview-box">
+          <img src="assets/cityy.png" alt="Environmental Control">
+          <p>Preview: Environmental Systems</p>
+        </div>
+      </h3>
+    </a>
+  </section>
+
+  <section class="tech">
+    <h2>Space & Sustainability</h2>
+    <img src="assets/space.png" alt="Space and sustainability" />
+    <a href="#space">
+      <h3>Humans live and work on Mars using self-sustaining habitats powered by fusion energy.
+        <div class="preview-box">
+          <img src="assets/Spacee.png" alt="Mars Habitat">
+          <p>Preview: Space Habitation</p>
+        </div>
+      </h3>
+    </a>
+    <a href="#space">
+      <h3>Earth runs on 100% clean energy—no pollution, only progress.
+        <div class="preview-box">
+          <img src="assets/spacees.png" alt="Clean Energy">
+          <p>Preview: Sustainable Energy</p>
+        </div>
+      </h3>
+    </a>
+  </section>
+
+  <section class="tech">
+    <h2>Future Education Systems</h2>
+    <img src="assets/robot.png" alt="Future education systems" />
+    <a href="#education"><h3>Virtual reality classrooms allow students to explore historical events and scientific concepts firsthand.</h3></a>
+    <a href="#education"><h3>Personalized learning powered by AI adapts to each student's pace and style.</h3></a>
+  </section>
+
+  <!-- Detail panels (appear when corresponding h3 is clicked via fragment) -->
+  <section id="ai" class="detail-panel">
+    <a class="panel-close" href="#" title="Close">✕</a>
+    <h3>Artificial Intelligence — Overview</h3>
+    <p>AI assistants coordinate homes, education, transport and city infrastructure. They personalize experiences while improving safety and efficiency.</p>
+    <ul>
+      <li>Home automation and health monitoring</li>
+      <li>AI-driven education and tutoring</li>
+      <li>City-scale optimization and safety systems</li>
+    </ul>
+    <p><a href="gallery.html#Gallery-AI-item" target="_blank">See gallery details</a></p>
+  </section>
+
+  <section id="flying" class="detail-panel">
+    <a class="panel-close" href="#" title="Close">✕</a>
+    <h3>Flying Cars & Smart Transport</h3>
+    <p>Electric flying vehicles and connected roads create efficient, layered transport networks managed by AI traffic control.</p>
+    <ul>
+      <li>Sky highways and VTOL vehicles</li>
+      <li>AI air traffic management</li>
+      <li>Integrated autonomous ground networks</li>
+    </ul>
+    <p><a href="gallery.html#Gallery-Flying_Cars-item" target="_blank">See gallery details</a></p>
+  </section>
+
+  <section id="smart-city" class="detail-panel">
+    <a class="panel-close" href="#" title="Close">✕</a>
+    <h3>Smart Cities</h3>
+    <p>Buildings and streets that harvest energy, manage resources, and protect environments with predictive systems.</p>
+    <ul>
+      <li>Solar glass facades</li>
+      <li>Rainwater harvesting and reuse</li>
+      <li>Environmental monitoring drones</li>
+    </ul>
+    <p><a href="gallery.html#Gallery-Smart_Cities-item" target="_blank">See gallery details</a></p>
+  </section>
+
+  <section id="space" class="detail-panel">
+    <a class="panel-close" href="#" title="Close">✕</a>
+    <h3>Space & Sustainability</h3>
+    <p>Space habitats and sustainable systems enable food production and energy independence off-world and on Earth.</p>
+    <ul>
+      <li>Vertical hydroponics and bio-regenerative systems</li>
+      <li>Fusion and clean energy grids</li>
+      <li>Off-world habitats and research</li>
+    </ul>
+    <p><a href="gallery.html#Gallery-Space_&_Sustainability-item" target="_blank">See gallery details</a></p>
+  </section>
+
+  <section id="education" class="detail-panel">
+    <a class="panel-close" href="#" title="Close">✕</a>
+    <h3>Future Education Systems</h3>
+    <p>Personalized, immersive learning with AI tutors and VR experiences that adapt to each student's pace.</p>
+    <ul>
+      <li>VR classrooms and holographic instructors</li>
+      <li>AI-adapted learning paths</li>
+      <li>Real-time progress analytics</li>
+    </ul>
+    <p><a href="gallery.html#Gallery-Education-item" target="_blank">See gallery details</a></p>
+  </section>
+
+  <a class="back" href="index.html">Back</a>
+</body>
+</html>

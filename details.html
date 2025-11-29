@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Technology Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+            font-family: "Orbitron", sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Smooth scroll for fragment navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border-bottom: 2px solid cyan;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            color: cyan;
+            text-shadow: 0 0 10px cyan;
+            margin: 0;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .detail-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid cyan;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .detail-card h2 {
+            color: cyan;
+            border-bottom: 1px solid cyan;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .detail-card p {
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .detail-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .detail-card ul li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .detail-card ul li::before {
+            content: "▸";
+            color: cyan;
+            position: absolute;
+            left: 0;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 30px;
+            background: black;
+            color: cyan;
+            border: 2px solid cyan;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        #detail-content {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CSS-driven detail selection: hide all sections by default, show the :target or first section */
+        .details-list > section {
+            display: none;
+            /* ensure target sections are scrolled into view below the fixed header */
+            scroll-margin-top: 120px;
+        }
+
+        .details-list > section:target {
+            display: block;
+        }
+
+        .details-list > section:first-child {
+            display: block;
+        }
+
+        .detail-time {
+            color: #bff;
+            font-weight: 400;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Future Technology Details</h1>
+    </div>
+
+    <div class="content">
+        <div class="details-list">
+            <!-- Morning -->
+            <section id="smart-glasses">
+                <div class="detail-card">
+                    <h2>Smart Glasses Technology</h2>
+                    <div class="detail-time">6:00-7:00 AM</div>
+                    <p>Experience the future of waking up with AI-powered smart glasses that simulate natural sunrise and monitor your sleep patterns for optimal rest.</p>
+                    <ul>
+                        <li>Gradual light simulation matching your circadian rhythm</li>
+                        <li>Real-time sleep quality monitoring and analysis</li>
+                        <li>Personalized wake-up scheduling based on sleep cycles</li>
+                        <li>Integration with home automation systems</li>
+                        <li>Biometric tracking and health monitoring</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="kitchen-robots">
+                <div class="detail-card">
+                    <h2>Automated Kitchen Systems</h2>
+                    <div class="detail-time">7:00-8:00 AM</div>
+                    <p>Advanced robotic kitchen assistants that prepare perfectly balanced meals based on your nutritional needs and preferences.</p>
+                    <ul>
+                        <li>AI-driven meal planning and preparation</li>
+                        <li>Real-time nutritional analysis and adjustment</li>
+                        <li>Automated ingredient management and ordering</li>
+                        <li>Zero-waste cooking processes</li>
+                        <li>Personalized taste preference learning</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="virtual-training">
+                <div class="detail-card">
+                    <h2>Holographic Fitness Training</h2>
+                    <div class="detail-time">8:00-9:00 AM</div>
+                    <p>Immersive workout experiences with AI trainers that provide real-time feedback and personalized routines.</p>
+                    <ul>
+                        <li>3D holographic training demonstrations</li>
+                        <li>Real-time form correction and feedback</li>
+                        <li>Adaptive workout intensity based on performance</li>
+                        <li>Virtual group training sessions</li>
+                        <li>Integration with health monitoring systems</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ai-assistant">
+                <div class="detail-card">
+                    <h2>AI Personal Assistant</h2>
+                    <div class="detail-time">9:00-10:00 AM</div>
+                    <p>Advanced AI system that manages your daily schedule and helps you achieve your goals efficiently.</p>
+                    <ul>
+                        <li>Predictive schedule optimization</li>
+                        <li>Goal tracking and progress analysis</li>
+                        <li>Real-time priority adjustment</li>
+                        <li>Integration with global time zones</li>
+                        <li>Smart meeting preparation and briefings</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="holographic-meetings">
+                <div class="detail-card">
+                    <h2>Holographic Meeting Rooms</h2>
+                    <div class="detail-time">10:00-11:00 AM</div>
+                    <p>Revolutionary meeting spaces that connect people globally through realistic holographic projections.</p>
+                    <ul>
+                        <li>Life-size holographic participants</li>
+                        <li>Real-time language translation</li>
+                        <li>Interactive 3D document sharing</li>
+                        <li>Gesture-based interface control</li>
+                        <li>Ambient environment customization</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="drone-delivery">
+                <div class="detail-card">
+                    <h2>Autonomous Drone Services</h2>
+                    <div class="detail-time">11:00-12:00 PM</div>
+                    <p>Smart drone network providing instant delivery and environmental monitoring services.</p>
+                    <ul>
+                        <li>AI-powered navigation system</li>
+                        <li>Real-time delivery tracking</li>
+                        <li>Weather-adaptive routing</li>
+                        <li>Zero-emission operation</li>
+                        <li>Automated maintenance scheduling</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Afternoon -->
+            <section id="virtual-classroom">
+                <div class="detail-card">
+                    <h2>Smart Virtual Education</h2>
+                    <div class="detail-time">12:00-1:00 PM</div>
+                    <p>Next-generation learning environments with interactive holographic teachers and personalized curriculum.</p>
+                    <ul>
+                        <li>AI-adapted learning paths</li>
+                        <li>Interactive 3D demonstrations</li>
+                        <li>Real-time progress tracking</li>
+                        <li>Multi-student collaboration spaces</li>
+                        <li>Immersive historical recreations</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="space-farming">
+                <div class="detail-card">
+                    <h2>Space-Based Agriculture</h2>
+                    <div class="detail-time">1:00-2:00 PM</div>
+                    <p>Revolutionary farming systems utilizing space technology for sustainable food production.</p>
+                    <ul>
+                        <li>Vertical hydroponic systems</li>
+                        <li>Atmospheric water harvesting</li>
+                        <li>Zero-gravity plant cultivation</li>
+                        <li>Automated nutrient management</li>
+                        <li>Bio-responsive growth optimization</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="flying-taxi">
+                <div class="detail-card">
+                    <h2>Autonomous Flying Transportation</h2>
+                    <div class="detail-time">2:00-3:00 PM</div>
+                    <p>Electric vertical takeoff and landing vehicles for efficient urban transportation.</p>
+                    <ul>
+                        <li>AI traffic management</li>
+                        <li>Zero-emission propulsion</li>
+                        <li>Automated safety protocols</li>
+                        <li>Weather-adaptive navigation</li>
+                        <li>Smart route optimization</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ai-education">
+                <div class="detail-card">
+                    <h2>AI Education Systems</h2>
+                    <div class="detail-time">3:00-4:00 PM</div>
+                    <p>AI tutors help you learn new skills through immersive VR environments.</p>
+                    <ul>
+                        <li>Adaptive lesson planning</li>
+                        <li>Immersive simulations</li>
+                        <li>Real-time feedback</li>
+                        <li>Personalized practice exercises</li>
+                        <li>Progress analytics</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ai-entertainment">
+                <div class="detail-card">
+                    <h2>AI Entertainment Suite</h2>
+                    <div class="detail-time">4:00-5:00 PM / 8:00-9:00 PM</div>
+                    <p>Personalized entertainment system that creates immersive experiences based on your preferences.</p>
+                    <ul>
+                        <li>Mood-responsive content creation</li>
+                        <li>Interactive storytelling</li>
+                        <li>Multi-sensory experience generation</li>
+                        <li>Social experience integration</li>
+                        <li>Dynamic content adaptation</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Evening -->
+            <section id="sky-lanes">
+                <div class="detail-card">
+                    <h2>Aerial Transportation Network</h2>
+                    <div class="detail-time">5:00-7:00 PM</div>
+                    <p>Advanced infrastructure for managing flying vehicles in urban environments.</p>
+                    <ul>
+                        <li>Multi-level flight paths</li>
+                        <li>Real-time traffic management</li>
+                        <li>Emergency response integration</li>
+                        <li>Solar-powered guidance systems</li>
+                        <li>Automated collision avoidance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="smart-delivery">
+                <div class="detail-card">
+                    <h2>Automated Food Service</h2>
+                    <div class="detail-time">7:00-8:00 PM</div>
+                    <p>Fully automated food preparation and delivery system with zero environmental impact.</p>
+                    <ul>
+                        <li>Personalized meal creation</li>
+                        <li>Biodegradable packaging</li>
+                        <li>Real-time dietary adjustments</li>
+                        <li>Temperature-controlled delivery</li>
+                        <li>Waste reduction algorithms</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ai-companion">
+                <div class="detail-card">
+                    <h2>AI Companion</h2>
+                    <div class="detail-time">9:00-10:00 PM</div>
+                    <p>Your AI companion that provides entertainment and companionship, including immersive bedtime experiences.</p>
+                    <ul>
+                        <li>Personalized storytelling</li>
+                        <li>Emotional engagement systems</li>
+                        <li>Adaptive conversation</li>
+                        <li>Privacy-first design</li>
+                        <li>Sleep-friendly modes</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sleep-tech">
+                <div class="detail-card">
+                    <h2>Advanced Sleep Technology</h2>
+                    <div class="detail-time">10:00 PM - 12:00 AM</div>
+                    <p>Comprehensive sleep optimization system for perfect rest and recovery.</p>
+                    <ul>
+                        <li>Brain wave monitoring</li>
+                        <li>Dream enhancement capabilities</li>
+                        <li>Circadian rhythm optimization</li>
+                        <li>Environmental control system</li>
+                        <li>Recovery protocol automation</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">Back to Timeline</a>
+</body>
+</html>

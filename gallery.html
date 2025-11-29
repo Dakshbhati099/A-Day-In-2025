@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <Style>
+    html,
+    body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #030b2b, #000);
+      font-family: "Orbitron", sans-serif;
+      color: white;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* ---------- HEADER ---------- */
+    section.header {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(45deg, #06175a, #000);
+      border-bottom: 2px solid cyan;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      position: fixed;
+      width: 100%;
+      top: 1px;
+      ;
+    }
+
+    section.header:hover {
+      box-shadow: 0 0 25px cyan;
+    }
+
+    .back {
+      margin-top: 15px;
+      border: 2px solid cyan;
+      background: black;
+      color: white;
+      padding: 12px 28px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .back:hover {
+      background: cyan;
+      color: black;
+      box-shadow: 0 0 20px cyan;
+      transform: scale(1.05);
+    }
+    section.header h1 {
+      font-size: 3rem;
+      color: cyan;
+      animation: glow 2s infinite alternate;
+    }
+
+    section.header h2 {
+      font-weight: 400;
+      margin-top: -10px;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px cyan;
+      }
+
+      to {
+        text-shadow: 0 0 25px white, 0 0 40px cyan;
+      }
+    }
+
+    .Gallery {
+      gap: 30px;
+      margin: 40px auto;
+    }
+
+    .Gallery img {
+      width: 80%;
+      border: 2px solid cyan;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    .Gallery iframe {
+      border: 2px solid cyan;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    .Gallery .Gallery-item {
+      margin-top: 300px;
+
+    }
+
+    section.tech h3 {
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0 0 0;
+      transition: 0.3s;
+      border: 1px solid cyan;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    section.tech h3:hover {
+      background: rgba(0, 255, 255, 0.1);
+    }
+
+    section.Gallery img {
+      width: 550px;
+      height: 350px;
+      border: 2px solid cyan;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      margin: 8px;
+      transition: 0.3s;
+    }
+
+    section.Gallery iframe {
+      margin: 8px;
+      width: 550px;
+      height: 350px;
+      transition: 0.3s;
+    }
+
+    section.Gallery img:hover,
+    section.Gallery iframe:hover {
+      animation: blow 1s infinite alternate;
+
+    }
+
+    @keyframes blow {
+      from {
+        box-shadow: 0 0 10px cyan;
+      }
+
+      to {
+        box-shadow: 0 0 20px white, 0 0 20px cyan;
+      }
+    }
+
+    :target {
+      scroll-margin-top: 350px;
+    }
+  </Style>
+</head>
+
+<body>
+  <section class="header">
+    <h1>A Day in My Life 2050</h1>
+    <h2>Future Life</h2>
+    <a class="back" href="future.html">Back</a>
+  </section>
+
+  <section class="Gallery">
+    <section id="Gallery-Education-item" class="Gallery-item">
+      <h2>Future Education Systems</h2>
+      <img src="assets/class-930x620.png" alt="Future classroom with students and technology">
+      <img src="assets/The-Future-of-Education-Embracing-Technology-and-Innovation.png"
+        alt=" Future classroom technology">
+
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/MW1sP2ayq-s?si=pBnSOyX7BH9eoTRd"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section id="Gallery-AI-item" class="Gallery-item">
+      <h2>Artifical Intelligence</h2>
+      <img src="assets/ai.png" alt="">
+      <img src="assets/images.png" alt="Futurist article about education">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/JcXKbUIebrU?si=Qiv20g0ncYwHQ3no"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section id="Gallery-Flying_Cars-item" class="Gallery-item">
+      <h2>Flying Cars & Smart Transport</h2>
+      <img src="assets/carai.png" alt="AI applications in education">
+      <img src="assets/caarai.png" alt="">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/a2tDOYkFCYo?si=GHg823Fieu4zAOmX"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section id="Gallery-Smart_Cities-item" class="Gallery-item">
+      <h2>Smart Cities</h2>
+      <img src="assets/city.png" alt="Technology and innovation in education">
+      <img src="assets/cityy.png" alt="">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/XJVWQEr4Eao?si=pMcvlX1xdmWSrM0T"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section id="Gallery-Space_&_Sustainability-item" class="Gallery-item">
+      <h2>Space & Sustainability</h2>
+      <img src="assets/Spacee.png" alt="">
+      <img src="assets/spacees.png" alt="">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/Wi_jQ-DJ-qk?si=jYXxw9CzCKzVHWRP"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+  </section>
+</body>
+
+</html>
